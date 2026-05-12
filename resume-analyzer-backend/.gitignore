@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv
+env/
+venv/
+build/
+dist/
+
+# AI/ML Specific
+# Exclude heavy model weights and datasets
+models/
+data/
+*.h5
+*.pt
+*.pth
+*.onnx
+*.weights
+.ipynb_checkpoints/
+
+# FastAPI / Logs
+logs/
+*.log
+
+# OS & IDE
+.DS_Store
+.vscode/
+.idea/
