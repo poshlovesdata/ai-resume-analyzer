@@ -1,0 +1,24 @@
+services:
+  resume-analyzer:
+    build: .
+    container_name: resume-analyzer
+    restart: unless-stopped
+    networks:
+      - web
+    environment:
+      POSTGRES_URL: ${POSTGRES_URL}
+      CHROMA_API_KEY: ${CHROMA_API_KEY}
+      CHROMA_TENANT: ${CHROMA_TENANT}
+      CHROMA_DATABASE: ${CHROMA_DATABASE}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.resumeapp.rule=Host(`resume-analyzer.poshlovesdata.dev`)"
+      - "traefik.http.routers.resumeapp.entrypoints=websecure"
+      - "traefik.http.routers.resumeapp.tls.certresolver=myresolver"
+      - "traefik.http.services.resumeapp.loadbalancer.server.port=8000"
+
+networks:
+  web:
+    external: true
