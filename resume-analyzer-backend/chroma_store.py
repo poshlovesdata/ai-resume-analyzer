@@ -28,7 +28,7 @@ collection = chroma_client.get_or_create_collection(name="resources-base", embed
 def seed_vectordb():
     """Reads resources.json and loads it into Chroma if empty."""
     if collection.count() > 0:
-        print(f"Knowledge Base already loaded. Contains {collection.count()} resources.") 
+        print(f"Knowledge Base already loaded. Contains {collection.count()} resources.")
         return
     else:
         print("Seeding VectorDB...")
@@ -84,4 +84,3 @@ def query_resources(query_text: str, n_number: int = 2):
 
 
 seed_vectordb()
-            
